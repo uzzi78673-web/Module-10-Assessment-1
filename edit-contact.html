@@ -31,6 +31,8 @@
             var id = getId();
             document.getElementById("homeLink").addEventListener('click', homeLink);
             document.getElementById("editContact").addEventListener('click', editContact);
+
+            // Event listeners for Lesson 21/22 (Submit) and Lesson 23 (Delete)
             document.getElementById("submitForm").addEventListener('click', submitForm);
             document.getElementById("deleteContact").addEventListener('click', deleteContact);
 
@@ -76,6 +78,9 @@
                 document.getElementById("submitForm").hidden = false;
             }
 
+            // ==========================================
+            //  Preparing the FormData Object
+            // ==========================================
             function submitForm(e) {
                 e.preventDefault();
 
@@ -83,6 +88,9 @@
                 form.append('apiKey', apiKey);
                 form.append('id', id);
 
+                // ==========================================
+                //  Submitting the Form - Calling Fetch
+                // ==========================================
                 fetch(rootPath + 'controller/edit-contact/', {
                     method: 'POST',
                     headers: {'Accept': 'application/json, *.*'},
@@ -102,6 +110,9 @@
                 });
             }
 
+            // ==========================================
+            //  Deleting A Contact
+            // ==========================================
             function deleteContact() {
                 var confirmDelete = confirm("Delete contact. Are you sure?");
 
@@ -122,3 +133,6 @@
         </script>
     </body>
 </html>
+
+
+
