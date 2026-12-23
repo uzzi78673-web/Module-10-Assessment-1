@@ -57,7 +57,7 @@
 
             function displayOutput(data) {
                 let avatarImg = `
-                    <img src="${rootPath}/controller/uploads/${data[0].avatar}" width="200" />
+                    <img src="${rootPath}controller/uploads/${data[0].avatar}" width="200" />
                 `;
                 document.getElementById("avatarImage").innerHTML = avatarImg;
                 document.getElementById("firstname").value = data[0].firstname;
@@ -71,6 +71,7 @@
                 document.getElementById("lastname").readOnly = false;
                 document.getElementById("mobile").readOnly = false;
                 document.getElementById("email").readOnly = false;
+                document.getElementById("avatarLabel").hidden = false;
                 document.getElementById("avatar").hidden = false;
                 document.getElementById("submitForm").hidden = false;
             }
